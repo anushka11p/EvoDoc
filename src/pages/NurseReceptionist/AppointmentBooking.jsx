@@ -1,12 +1,28 @@
 import React, { useState } from 'react';
 import { CalendarCheck, CheckCircle2, User, Clock, CalendarIcon } from 'lucide-react';
-import { patients, doctors } from '../../data/mockData';
+import { patients, doctors, appointments } from '../../data/mockData';
 
 export default function AppointmentBooking() {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = new FormData(e.target);
+    
+    const newApt = {
+      id: `a${Date.now()}`,
+      patientId: formData.get('patient'),
+      doctorId: formData.get('doctor'),
+      date: formData.get('date'),
+      time: formData.get('time'),
+      type: formData.get('type'),
+      status: 'Scheduled',
+      notes: formData.get('notes')
+    };
+
+    appointments.push(newApt);
+
+    e.target.reset();
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 4000);
   };
@@ -34,7 +50,7 @@ export default function AppointmentBooking() {
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <User className="h-4 w-4 text-slate-400" />
             </div>
-            <select required id="patient" className="clinical-input pl-10 bg-white">
+            <select required id="patient" name="patient" className="clinical-input pl-10 bg-white">
               <option value="">Search or select an existing patient...</option>
               {patients.map(p => (
                 <option key={p.id} value={p.id}>{p.name} (DOB: {p.dob})</option>
@@ -72,7 +88,7 @@ export default function AppointmentBooking() {
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <CalendarIcon className="h-4 w-4 text-slate-400" />
               </div>
-              <input required type="date" id="date" className="clinical-input pl-10" />
+              <input required type="date" id="date" name="date" className="clinical-input pl-10" />
             </div>
           </div>
           <div>
@@ -81,7 +97,7 @@ export default function AppointmentBooking() {
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Clock className="h-4 w-4 text-slate-400" />
               </div>
-              <select required id="time" className="clinical-input pl-10 bg-white">
+              <select required id="time" name="time" className="clinical-input pl-10 bg-white">
                 <option value="">Select available slot...</option>
                 <option>09:00 AM - 09:30 AM</option>
                 <option>09:30 AM - 10:00 AM</option>
@@ -97,7 +113,7 @@ export default function AppointmentBooking() {
         {/* Appointment Type */}
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="type">Appointment Type *</label>
-          <select required id="type" className="clinical-input bg-white">
+          <select required id="type" name="type" className="clinical-input bg-white">
             <option value="">Select type...</option>
             <option>New Consultation</option>
             <option>Follow-up</option>
@@ -109,7 +125,7 @@ export default function AppointmentBooking() {
         {/* Notes */}
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="notes">Clinical Notes</label>
-          <textarea id="notes" rows="3" className="clinical-input" placeholder="Reason for visit, specific symptoms to note before consultation..."></textarea>
+          <textarea id="notes" name="notes" rows="3" className="clinical-input" placeholder="Reason for visit, specific symptoms to note before consultation..."></textarea>
         </div>
 
         {/* Actions */}

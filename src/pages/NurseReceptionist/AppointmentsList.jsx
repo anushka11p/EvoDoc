@@ -18,6 +18,8 @@ const StatusBadge = ({ status }) => {
 export default function AppointmentsList() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [dateFilter, setDateFilter] = useState('');
+  const [doctorFilter, setDoctorFilter] = useState('');
 
   // Enrich appointments with patient and doctor details
   const enrichedAppointments = useMemo(() => {
@@ -32,9 +34,11 @@ export default function AppointmentsList() {
     }).filter(apt => {
       const matchesSearch = apt.patientName.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesStatus = statusFilter ? apt.status === statusFilter : true;
-      return matchesSearch && matchesStatus;
+      const matchesDate = dateFilter ? apt.date === dateFilter : true;
+      const matchesDoctor = doctorFilter ? apt.doctorId === doctorFilter : true;
+      return matchesSearch && matchesStatus && matchesDate && matchesDoctor;
     });
-  }, [searchTerm, statusFilter]);
+  }, [searchTerm, statusFilter, dateFilter, doctorFilter]);
 
   return (
     <div className="p-8">
@@ -44,8 +48,8 @@ export default function AppointmentsList() {
           <p className="text-[var(--color-text-muted)]">View and manage all patient schedules.</p>
         </div>
         
-        <div className="flex items-center gap-3">
-          <div className="relative w-64">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative w-full md:w-64">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-4 w-4 text-slate-400" />
             </div>
@@ -58,10 +62,27 @@ export default function AppointmentsList() {
             />
           </div>
           
-          <div className="flex items-center gap-2">
-            <Filter className="h-4 w-4 text-slate-400 ml-2" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Filter className="h-4 w-4 text-slate-400 mr-1 hidden md:block" />
+            
+            <input 
+              type="date"
+              className="clinical-input bg-white w-full md:w-36 text-sm"
+              value={dateFilter}
+              onChange={(e) => setDateFilter(e.target.value)}
+            />
+
             <select 
-              className="clinical-input bg-white w-40"
+              className="clinical-input bg-white w-full md:w-40 text-sm"
+              value={doctorFilter}
+              onChange={(e) => setDoctorFilter(e.target.value)}
+            >
+              <option value="">All Doctors</option>
+              {doctors.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+
+            <select 
+              className="clinical-input bg-white w-full md:w-36 text-sm"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >

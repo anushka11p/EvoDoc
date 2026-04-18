@@ -41,9 +41,6 @@ export default function PatientDetails() {
             </div>
           </div>
         </div>
-        <div className="shrink-0 flex gap-3">
-          <button className="clinical-button">Update Records</button>
-        </div>
       </section>
 
       {/* Main Content Area */}
@@ -180,6 +177,10 @@ export default function PatientDetails() {
           )}
 
         </div>
+      </div>
+
+      <div className="flex justify-end mt-6 border-t border-[var(--color-border)] pt-6">
+        <button className="clinical-button px-8">Update Records</button>
       </div>
     </div>
   );

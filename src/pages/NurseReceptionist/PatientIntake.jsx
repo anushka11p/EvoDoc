@@ -1,12 +1,37 @@
 import React, { useState } from 'react';
 import { Save, CheckCircle2 } from 'lucide-react';
+import { patients } from '../../data/mockData';
 
 export default function PatientIntake() {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // basic mock submit
+    const formData = new FormData(e.target);
+    
+    // Calculate approximate age
+    const dob = formData.get('dob');
+    const age = new Date().getFullYear() - new Date(dob).getFullYear();
+
+    const newPatient = {
+      id: `p${Date.now()}`, // unique ID
+      name: formData.get('fullName'),
+      dob: dob,
+      age: age,
+      gender: formData.get('gender'),
+      contact: formData.get('contact'),
+      emergencyContact: formData.get('emergency'),
+      bloodGroup: formData.get('bloodGroup') || 'Unknown',
+      allergies: formData.get('allergies') ? formData.get('allergies').toString().split(',') : ['None'],
+      chronicConditions: formData.get('chronic') ? formData.get('chronic').toString().split(',') : [],
+      medications: formData.get('medications') ? formData.get('medications').toString().split(',') : [],
+      pastVisits: []
+    };
+
+    // Mutate the mock array in-memory so it shows up in other views!
+    patients.push(newPatient);
+
+    e.target.reset(); // clear form
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
   };
@@ -32,16 +57,16 @@ export default function PatientIntake() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="fullName">Full Name *</label>
-              <input required type="text" id="fullName" className="clinical-input" placeholder="John Doe" />
+              <input required type="text" id="fullName" name="fullName" className="clinical-input" placeholder="John Doe" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium mb-1" htmlFor="dob">Date of Birth *</label>
-                <input required type="date" id="dob" className="clinical-input" />
+                <input required type="date" id="dob" name="dob" className="clinical-input" />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1" htmlFor="gender">Gender *</label>
-                <select required id="gender" className="clinical-input bg-white">
+                <select required id="gender" name="gender" className="clinical-input bg-white">
                   <option value="">Select...</option>
                   <option>Male</option>
                   <option>Female</option>
@@ -51,11 +76,11 @@ export default function PatientIntake() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="contact">Contact Number *</label>
-              <input required type="tel" id="contact" className="clinical-input" placeholder="(555) 000-0000" />
+              <input required type="tel" id="contact" name="contact" className="clinical-input" placeholder="(555) 000-0000" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="emergency">Emergency Contact *</label>
-              <input required type="text" id="emergency" className="clinical-input" placeholder="Name & Number" />
+              <input required type="text" id="emergency" name="emergency" className="clinical-input" placeholder="Name & Number" />
             </div>
           </div>
         </section>
@@ -66,7 +91,7 @@ export default function PatientIntake() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="bloodGroup">Blood Group</label>
-              <select id="bloodGroup" className="clinical-input bg-white">
+              <select id="bloodGroup" name="bloodGroup" className="clinical-input bg-white">
                 <option value="">Unknown</option>
                 <option>A+</option><option>A-</option>
                 <option>B+</option><option>B-</option>
@@ -76,22 +101,22 @@ export default function PatientIntake() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="allergies">Known Allergies</label>
-              <input type="text" id="allergies" className="clinical-input" placeholder="e.g., Penicillin, Peanuts (or None)" />
+              <input type="text" id="allergies" name="allergies" className="clinical-input" placeholder="e.g., Penicillin, Peanuts (or None)" />
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1" htmlFor="chronic">Chronic Conditions</label>
-              <textarea id="chronic" rows="2" className="clinical-input" placeholder="Asthma, Hypertension, etc."></textarea>
+              <textarea id="chronic" name="chronic" rows="2" className="clinical-input" placeholder="Asthma, Hypertension, etc."></textarea>
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1" htmlFor="medications">Current Medications</label>
-              <textarea id="medications" rows="2" className="clinical-input" placeholder="List any ongoing medications..."></textarea>
+              <textarea id="medications" name="medications" rows="2" className="clinical-input" placeholder="List any ongoing medications..."></textarea>
             </div>
           </div>
         </section>
 
         {/* Actions */}
         <div className="flex items-center justify-end gap-4 border-t border-[var(--color-border)] pt-6">
-          <button type="button" className="clinical-button-secondary">Cancel</button>
+          <button type="reset" className="clinical-button-secondary">Cancel</button>
           <button type="submit" className="clinical-button flex items-center gap-2">
             <Save className="w-4 h-4" />
             Save Patient Record
