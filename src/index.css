@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0D5C63;
+  --color-primary-light: #167a83;
+  --color-primary-dark: #083c41;
+  --color-secondary: #1E293B; /* Navy */
+  --color-accent: #F59E0B; /* Warm Amber */
+  --color-accent-hover: #d97706; /* Darker amber for hover */
+  --color-background: #F8FAFC;
+  --color-background-alt: #FFFFFF;
+  --color-text: #334155;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  
+  --font-display: "DM Sans", sans-serif;
+  --font-body: "Lora", serif;
+  
+  --color-green-indicator: #22c55e;
+  --color-gray-indicator: #cbd5e1;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-text)] font-body antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-[var(--color-secondary)] tracking-tight;
+  }
+}
+
+/* Custom utility for clinical inputs */
+@layer components {
+  .clinical-input {
+    @apply w-full px-3 py-2 border border-[var(--color-border)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-shadow;
+  }
+  
+  .clinical-button {
+    @apply px-4 py-2 bg-[var(--color-primary)] text-white font-display rounded-md hover:bg-[var(--color-primary-light)] transition-colors inline-block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)];
+  }
+
+  .clinical-button-secondary {
+    @apply px-4 py-2 bg-white border border-[var(--color-border)] text-[var(--color-text)] font-display rounded-md hover:bg-gray-50 transition-colors inline-block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)];
+  }
+  
+  .clinical-button-accent {
+    @apply px-4 py-2 bg-[var(--color-accent)] text-white font-display rounded-md hover:bg-[var(--color-accent-hover)] transition-colors inline-block focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-accent)];
+  }
+  
+  .clinical-card {
+    @apply bg-white border border-[var(--color-border)] shadow-sm rounded-lg overflow-hidden;
+  }
+}
